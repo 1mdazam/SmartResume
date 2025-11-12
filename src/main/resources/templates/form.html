@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>SmartResume Builder</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f8f9fa; margin: 40px; }
+        form { background: #fff; padding: 25px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        h2, h3 { color: #007bff; text-align: center; }
+        input, textarea { width: 100%; padding: 8px; margin: 6px 0 15px; border: 1px solid #ccc; border-radius: 6px; }
+        button { background: #007bff; color: #fff; border: none; padding: 10px; border-radius: 6px; width: 100%; cursor: pointer; }
+        button:hover { background: #0056b3; }
+        .ats-box { background: #fff; padding: 15px; margin-top: 20px; border-radius: 8px; text-align: center; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        .score { font-size: 1.3em; font-weight: bold; color: #007bff; }
+        .feedback { font-size: 1em; color: #444; margin-top: 5px; }
+    </style>
+</head>
+<body>
+<h2>SmartResume Builder</h2>
+
+<form action="/generate" method="post" th:object="${resume}">
+
+    <h3>Personal Details</h3>
+    Name: <input type="text" th:field="*{name}" required>
+    Email: <input type="email" th:field="*{email}" required>
+    Phone: <input type="text" th:field="*{phone}" required>
+    LinkedIn URL: <input type="url" th:field="*{linkedin}" required>
+    GitHub URL: <input type="url" th:field="*{github}" required>
+
+    <h3>Profile Summary</h3>
+    <textarea th:field="*{summary}" required></textarea>
+
+    <h3>Technical Skills</h3>
+    Programming Languages: <input type="text" th:field="*{programmingLanguages}" required>
+    Frameworks: <input type="text" th:field="*{frameworks}" required>
+    Databases: <input type="text" th:field="*{databases}" required>
+    Tools: <input type="text" th:field="*{tools}" required>
+    Cloud & DevOps Tools: <input type="text" th:field="*{cloudDevopsTools}" required>
+    Version Control: <input type="text" th:field="*{versionControl}" required>
+
+    <h3>Education</h3>
+    <textarea th:field="*{education}" required></textarea>
+
+    <h3>Projects</h3>
+    Project 1 Title: <input type="text" th:field="*{project1}" required>
+    GitHub Link: <input type="url" th:field="*{project1Link}" required>
+    Details: <textarea th:field="*{project1Details}" required></textarea>
+
+    Project 2 Title: <input type="text" th:field="*{project2}" required>
+    GitHub Link: <input type="url" th:field="*{project2Link}" required>
+    Details: <textarea th:field="*{project2Details}" required></textarea>
+
+    Project 3 Title: <input type="text" th:field="*{project3}" required>
+    GitHub Link: <input type="url" th:field="*{project3Link}" required>
+    Details: <textarea th:field="*{project3Details}" required></textarea>
+
+    <h3>Experience (Optional)</h3>
+    <textarea th:field="*{experience}"></textarea>
+
+    <h3>Achievements</h3>
+    <textarea th:field="*{achievements}" required></textarea>
+
+    <h3>Soft Skills</h3>
+    <textarea th:field="*{softskills}" required></textarea>
+
+    <button type="submit">Generate Resume (PDF) & Check ATS Score</button>
+</form>
+
+<div th:if="${atsScore != null}" class="ats-box">
+    <div class="score">ATS Score: <span th:text="${atsScore}"></span>/100</div>
+    <div class="feedback" th:text="${atsFeedback}"></div>
+</div>
+
+</body>
+</html>
