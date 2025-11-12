@@ -25,29 +25,7 @@ It includes smart features like **clickable LinkedIn & GitHub links**, and a str
 | Build Tool | Maven |
 | IDE | IntelliJ IDEA / VS Code |
 
----
 
-## 📁 Folder Structure
-
-SmartResume/
-├── pom.xml
-├── src/
-│ ├── main/
-│ │ ├── java/
-│ │ │ └── com/azam/smartresume/
-│ │ │ ├── SmartResumeApplication.java
-│ │ │ ├── controller/
-│ │ │ │ └── ResumeController.java
-│ │ │ └── model/
-│ │ │ └── Resume.java
-│ │ └── resources/
-│ │ ├── templates/
-│ │ │ └── form.html
-│ │ └── application.properties
-└── README.md
-
-
----
 
 ## ⚙️ How to Run Locally
 
